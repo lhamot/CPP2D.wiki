@@ -327,16 +327,15 @@ printf("\n");
 ```
 ```D
 // D
-int[4] static_array = [0, 1, 2, 3,]; 
-writef("%u\n\0", static_array[3]); 
-foreach( i; static_array)
-    writef("%u\0", i); 
-writef("\n\0"); 
+int[4] static_array = [0, 1, 2, 3,];
+assert(static_array[3] == 3);
+for(int i = 0; i < (static_array).sizeof / int.sizeof; ++i)
+    assert(i == static_array[i]);
 ```
 - Array initializer list is printed with Brackets 
 - **range-base for-loop** are replaced by **foreach**. 
    - The **auto** keyword is not printed in **foreach**.
-
+- **assert** is correctly converted
 #### dynamic
 ```C++
 // C++
@@ -354,15 +353,15 @@ int main(){
 ```
 ```D
 // D
-void print_array(int[] arr, size_t size){
-    for(int i = 0; i < size; ++i)
-        writef("%u\0", arr[i]); 
-    writef("\n\0");
+void check_array(int[] arr, size_t size)
+{
+    assert(arr[3] == 3);
 }
-int main(){ 
+int main()
+{ 
     int[] dynamic_array = new int[5]; 
     dynamic_array[4] = 3; 
-    print_array(dynamic_array[1..$], 4); 
+    check_array(dynamic_array[1..$], 4); 
     dynamic_array = null; 
 }
 ```
