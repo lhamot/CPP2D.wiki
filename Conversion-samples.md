@@ -322,13 +322,16 @@ public:
 int static_array[] = { 0, 1, 2, 3 };
 assert(static_array[3] == 3);
 for (auto i : static_array)
-	assert(i == static_array[i]);
-printf("\n");
+    assert(i == static_array[i]);
+for (int i = 0; i < sizeof(static_array) / sizeof(int); ++i)
+    assert(i == static_array[i]);
 ```
 ```D
 // D
 int[4] static_array = [0, 1, 2, 3,];
 assert(static_array[3] == 3);
+foreach( i; static_array)
+    assert(i == static_array[i]);
 for(int i = 0; i < (static_array).sizeof / int.sizeof; ++i)
     assert(i == static_array[i]);
 ```
@@ -336,6 +339,7 @@ for(int i = 0; i < (static_array).sizeof / int.sizeof; ++i)
 - **range-base for-loop** are replaced by **foreach**. 
    - The **auto** keyword is not printed in **foreach**.
 - **assert** is correctly converted
+- sizeof is correctly converted
 #### dynamic
 ```C++
 // C++
