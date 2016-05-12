@@ -320,9 +320,9 @@ public:
 ```C++
 // C++
 int static_array[] = { 0, 1, 2, 3 };
-printf("%u\n", static_array[3]);
+assert(static_array[3] == 3);
 for (auto i : static_array)
-	printf("%u", i);
+	assert(i == static_array[i]);
 printf("\n");
 ```
 ```D
@@ -339,15 +339,13 @@ for(int i = 0; i < (static_array).sizeof / int.sizeof; ++i)
 #### dynamic
 ```C++
 // C++
-void print_array(int* arr, size_t size){
-	for (int i = 0; i < size; ++i)
-		printf("%u", arr[i]);
-	printf("\n");
+void check_array(int* arr, size_t size){
+	assert(arr[3] == 3);
 }
 int main(){
 	int* dynamic_array = new int[5];
 	dynamic_array[4] = 3;
-	print_array(dynamic_array + 1, 4);
+	check_array(dynamic_array + 1, 4);
 	delete[] dynamic_array;
 }
 ```
