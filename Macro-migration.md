@@ -41,7 +41,7 @@ template<typename T> T& X(T& i) { return i = i / 3; }
 
 To be clear:
 
-    __**Avoid to use macro when you can**__
+**_Avoid to use macro when you can_**
 
 # For more complexe cases, what do we want in the **D** code?
 
