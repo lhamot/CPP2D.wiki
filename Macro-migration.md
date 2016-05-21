@@ -67,7 +67,7 @@ END
 
 Because BEGIN and END are not a _complete declarations, statements, or expressions_.
 
-# How to workaround the macro expantion ?
+# Workaround the macro expantion ?
 
 ## 1. ASTMatcher + custom printer
 
