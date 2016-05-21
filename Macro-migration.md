@@ -118,7 +118,7 @@ Overriding ```clang::PPCallbacks::MacroDefined``` and calling ```clang::PPCallba
       - In this way we know it was a type when migrating to **D**
    - A name is converted to expression : ```cpp2d_name("NAME")```
       - In this way we know it was a name when migrating to **D**
-- Finaly we find the "normal" expantion of the macro, witch is the value returned by the complete excpression.
+- Finaly we find the "normal" expantion of the macro, witch is the value returned by the complete expression.
 
 ##### Example for statments/declarations :
 ```C++
@@ -130,8 +130,43 @@ int CPP2D_MACRO_STMT_END;
 ```
 - The variables **CPP2D_MACRO_STMT** and **CPP2D_MACRO_STMT_END** help to detect a macro expantion while visiting the AST
 - After, we find the macro name and **cpp2d_dummy_variadic**, working like for the expressions.
-- Finaly we find the "normal" expantion of the macro, witch is the value by the complete excpression.
+- Finaly we find the "normal" expantion of the macro, witch is the value by the complete expression.
 
 # Optional argument to migrat macro
+
+When calling **cpp2d**, tho options are dediacted to macro :
+
+## expression
+```-macro-expr``` is used in order to migrate macro witch are expended as expression.
+For example:
+```C++
+#define UT_MACRO_EXPR(A, B) (A + B)
+```
+The **UT_MACRO_EXPR** macro is like a function call, so it is callable like an expression.
+
+## statments/declaration
+
+If the macro is a complete statment (finishing with a semicolon), or a declaration, use the ```-macro-stmt``` option.
+For example:
+```C++
+#define UT_MACRO_STMT  \
+int a = 1; \
+int b = 2;
+```
+This code can't be used like an expression. You need ```-macro-stmt```.
+
+## Arguments
+
+Options ```-macro-expr``` and ```-macro-stmt``` both need some arguments to work.
+The bacis is to call with the macro name : ```-macro-stmt=UT_MACRO_STMT```
+But you also need to specify the type of each arguments, after a slash:
+ - **n** : The argument is considered as a name. It will stay unchanged.
+ - **t** : The argument is considered as a type. It will be migrated.
+ - **e** : The argument is considered as an expression. It will be migrated.
+
+Some examples :
+```-macro-expr=UT_MACRO_EXPR/nn -macro-stmt=UT_MACRO_STMT```
+
+The slash is not necessary if there is no arguments.
 
 # What does work yet and what doesn't?
