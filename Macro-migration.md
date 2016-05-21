@@ -6,7 +6,6 @@
    - Included files insertion
    - Macro expantions
    - ```#if``` section removed or not
-   - ...
 2. Parse and AST generation (Done by clang)
 3. AST matchers applying
 4. AST visitation and D priting
@@ -47,7 +46,7 @@ To be clear:
 
 **_Avoid to use macro when you can_**
 
-# For more complexe cases, what do we want in the **D** code?
+# Objective in the **D** code
 
 - Problem : **D** language has no macro.
 - The nearest concept is mixin. ([https://dlang.org/mixin.html](https://dlang.org/mixin.html))
@@ -74,9 +73,9 @@ Because BEGIN and END are not a _complete declarations, statements, or expressio
 
 Let it expand, and use ASTMatcher to detect each expantions of a macro, and print it with a custom printer.
    - This method has not been used yet because it has many drawbacks.
-      - Require specifique code for each macro
+      - Require specific code for each macro
       - Sometimes expanded code is not differentiable from other code
-      - Require to add some custom printer for a spesific project, witch is not yet easy to do.
+      - Require to add some custom printer for a specific project, witch is not yet easy to do.
 
 ## 2. On-the-fly macro transformation
 
@@ -86,13 +85,15 @@ Transform the macro in order to:
 - Convert the arguments
    - Some arguments can be expression, type, or just name
 
+For the momment, this is the solution used.
+
 ### Problems
 - Hack clang to change macro seams to not be straightforward.
-- Introduce data in any expression/declarations, in the C++ code, could break the compilation.
-- Differente kind of arguments need a different kind of migration
+- Introduce data in any expression/declarations, in the **C++** code, could break the compilation.
+- Different kind of arguments need a different kind of migration
 - The original arguments need to apear in the source code in order to be convertible.
 - We can't add dummy informations in the code in the same way for expressions and for declarations.
-- Need to produce a mixin version a the macro, and insert it in the **D** code
+- Need to produce a mixin version of the macro, and insert it in the **D** code
 
 ### Solutions
 #### Hack clang Preprocessor
@@ -110,13 +111,13 @@ Overriding ```clang::PPCallbacks::MacroDefined``` and calling ```clang::PPCallba
 - The comma operator will allways return the right operand, then it is OK
 - The flag **CPP2D_MACRO_EXPR** help to detect a macro expantion while visiting the AST
 - After, we find the macro name (usefull to print the **mixin** call in **D**)
-- Then we find the call to **cpp2d_dummy_variadic** helping to keep, macro agruments and translate them.
+- Then we find the call to **cpp2d_dummy_variadic**, helping to keep macro agruments and translate them.
    - An expression is printed as it is
    - A type is converted to expression : ```cpp2d_type<TYPE>()```
       - In this way we know it was a type when migrating to **D**
    - A name is converted to expression : ```cpp2d_name("NAME")```
       - In this way we know it was a name when migrating to **D**
-- Finaly we found the "normal" expantion of the macro, witch is the value by the complete excpression.
+- Finaly we find the "normal" expantion of the macro, witch is the value returned by the complete excpression.
 
 ##### Example for statments/declarations :
 ```C++
@@ -126,9 +127,9 @@ Overriding ```clang::PPCallbacks::MacroDefined``` and calling ```clang::PPCallba
  int a = 1; int b = 2;\
 int CPP2D_MACRO_STMT_END;
 ```
-- The variables **CPP2D_MACRO_STMT** and help **CPP2D_MACRO_STMT_END** to detect a macro expantion while visiting the AST
+- The variables **CPP2D_MACRO_STMT** and **CPP2D_MACRO_STMT_END** help to detect a macro expantion while visiting the AST
 - After, we find the macro name and **cpp2d_dummy_variadic**, working like for the expressions.
-- Finaly we found the "normal" expantion of the macro, witch is the value by the complete excpression.
+- Finaly we find the "normal" expantion of the macro, witch is the value by the complete excpression.
 
 # Optional argument to migrat macro
 
