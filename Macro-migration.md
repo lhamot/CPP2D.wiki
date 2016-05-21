@@ -106,7 +106,8 @@ Overriding ```clang::PPCallbacks::MacroDefined``` and calling ```clang::PPCallba
 ```C++
 #define CHECK(COND) check(COND, #COND, __LINE__)
 // Become
-#define CHECK(COND) ("CPP2D_MACRO_EXPR", (("CHECK", cpp2d_dummy_variadic(COND)),  check(COND, #COND, __LINE__)))
+#define CHECK(COND) \
+  ("CPP2D_MACRO_EXPR", (("CHECK", cpp2d_dummy_variadic(COND)),  check(COND, #COND, __LINE__)))
 ```
 - The comma operator will allways return the right operand, then it is OK
 - The flag **CPP2D_MACRO_EXPR** help to detect a macro expantion while visiting the AST
