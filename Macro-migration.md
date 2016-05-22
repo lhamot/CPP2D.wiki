@@ -75,7 +75,7 @@ Let it expand, and use ASTMatcher to detect each expansions of a macro, and prin
    - This method has not been used yet because it has many drawbacks.
       - Require specific code for each macro
       - Sometimes expanded code is not differentiable from other code
-      - Require to add some custom printer for a specific project, witch is not yet easy to do.
+      - Require to add some custom printer for a specific project, which is not yet easy to do.
 
 ## 2. On-the-fly macro transformation
 
@@ -118,7 +118,7 @@ Overriding ```clang::PPCallbacks::MacroDefined``` and calling ```clang::PPCallba
       - In this way we know it was a type when migrating to **D**
    - A name is converted to expression : ```cpp2d_name("NAME")```
       - In this way we know it was a name when migrating to **D**
-- Finally we find the "normal" expansion of the macro, witch is the value returned by the complete expression.
+- Finally we find the "normal" expansion of the macro, which is the value returned by the complete expression.
 
 ##### Example for statements/declarations :
 ```C++
@@ -130,14 +130,14 @@ int CPP2D_MACRO_STMT_END;
 ```
 - The variables **CPP2D_MACRO_STMT** and **CPP2D_MACRO_STMT_END** help to detect a macro expantion while visiting the AST
 - After, we find the macro name and **cpp2d_dummy_variadic**, working like for the expressions.
-- Finally we find the "normal" expansion of the macro, witch is the value by the complete expression.
+- Finally we find the "normal" expansion of the macro, which is the value by the complete expression.
 
 # Optional argument to migrate macro
 
 When calling **cpp2d**, two options are dedicated to macro :
 
 ## expression
-```-macro-expr``` is used in order to migrate macro witch are expended as expression.
+```-macro-expr``` is used in order to migrate macro which are expended as expression.
 For example:
 ```C++
 #define UT_MACRO_EXPR(A, B) (A + B)
@@ -170,3 +170,11 @@ Some examples :
 The slash is not necessary if there is no arguments.
 
 # What does work yet and what doesn't?
+
+- macro which doesn't expand as a expression nether a statement don't work. Workarounds are :
+   - Change the macro in your source code
+   - Just let it expand
+   - Let it expand and write a custom matcher and a custom printer
+      - For now it is done in ```MatchContainer::getMatcher```, but it will probably change.
+- The code of the macro is converted as it is to a **D** mixin, but is not translated to **D** language. You have to translate it yourself.
+- As a consequence, macro call inside macro will not be changer to mixin call.
