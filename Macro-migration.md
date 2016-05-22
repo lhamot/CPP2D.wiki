@@ -13,8 +13,11 @@
 # Why this doesn't work?
 
 Macro expansion is done by clang in the preprocessing phase.
+
 Once it is done, there is no way to revert this process.
+
 It produce working **D** code but with expanded macro. 
+
 This is rarely what we want.
 
 # Let's be done with easiest cases
@@ -171,10 +174,11 @@ The slash is not necessary if there is no arguments.
 
 # What does work yet and what doesn't?
 
-- macro which doesn't expand as a expression nether a statement don't work. Workarounds are :
-   - Change the macro in your source code
-   - Just let it expand
-   - Let it expand and write a custom matcher and a custom printer
-      - For now it is done in ```MatchContainer::getMatcher```, but it will probably change.
+- macro which doesn't expand as an expression nether a statement don't work.
+   - Workarounds are :
+      - Change the macro in your source code
+      - Just let it expand
+      - Let it expand and write a custom matcher and a custom printer
+         - For now it is done in ```MatchContainer::getMatcher```, but it will probably change.
 - The code of the macro is converted as it is to a **D** mixin, but is not translated to **D** language. You have to translate it yourself.
 - As a consequence, macro call inside macro will not be changer to mixin call.
