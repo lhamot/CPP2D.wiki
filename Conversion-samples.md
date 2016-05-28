@@ -23,6 +23,7 @@ class Widget
 {
 private:
     Widget parent_;
+protected:
     abstract void displayImpl();
     abstract void onClickImpl(size_t x, size_t y);
 public:
@@ -44,6 +45,7 @@ public:
 - **= 0** become **abstract**
 - No-virtual methods become **final**
 - Constructor are renamed **this**
+- **private abstract** methods are printed to **protected**
 
 #### Inheritance
 ```C++
@@ -59,7 +61,7 @@ public:
 // D
 class ChildWidget : Widget
 {
-private:
+protected:
     override void displayImpl()
     {
         writef("displayImpl\n\0");
@@ -78,6 +80,7 @@ public:
 - Inheritance and access specifiers are removed
 - **override** is added on all overriding methods
 - Call **super** for construct the base type
+- **private override** methods are printed to **protected**
 
 #### Usage
 ```C++ 
