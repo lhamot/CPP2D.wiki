@@ -21,6 +21,7 @@ public:
 // D
 class Widget
 {
+private:
     Widget parent_;
     abstract void displayImpl();
     abstract void onClickImpl(size_t x, size_t y);
@@ -58,6 +59,7 @@ public:
 // D
 class ChildWidget : Widget
 {
+private:
     override void displayImpl()
     {
         writef("displayImpl\n\0");
