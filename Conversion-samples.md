@@ -340,6 +340,7 @@ for(int i = 0; i < (static_array).sizeof / int.sizeof; ++i)
    - The **auto** keyword is not printed in **foreach**.
 - **assert** is correctly converted
 - sizeof is correctly converted
+
 #### dynamic
 ```C++
 // C++
